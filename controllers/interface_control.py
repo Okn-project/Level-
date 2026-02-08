@@ -41,6 +41,7 @@ class InterfaceControl:
 
     def process_file(self):
         self.processor.process_file()
+        self.menu.enable_file_save()
 
     def show_source_file(self):
         self.view.clear_views()
@@ -49,3 +50,6 @@ class InterfaceControl:
     def show_result_file(self):
         self.view.clear_views()
         self.view.render_views(self.file.splitted_moves_text, str(self.file))
+
+    def save_file(self):
+        self.processor.save_file()

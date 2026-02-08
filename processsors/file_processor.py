@@ -12,6 +12,11 @@ class FileProcessor:
         self.even_stations = []
         self.settings = settings
 
+    def save_file(self):
+        save_path = f"{self.file.path[:-3]}_format.DAT"
+        with open(save_path, encoding='utf-8', mode="w") as format_file:
+            format_file.write(self.file.splitted_moves_text)
+
     def process_file(self):
         self.file.splitted_moves_text = ""
         for move_number, move in enumerate(self.file.moves):

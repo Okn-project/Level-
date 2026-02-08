@@ -38,13 +38,14 @@ class Application(Tk):
     def connect_menu_commands(self):
         # Команды меню
         self.config(menu=self.menu)
-        self.menu.file_menu.add_command(label="Открыть...", command=self.open_file)
-        self.menu.file_menu.add_command(label="Выход", command=self.destroy)
-        self.menu.settings_menu.add_command(label="Названия ходов", command=lambda: print("Открыть окно настроек"))
-        self.menu.settings_menu.add_command(label="Настройки шума", command=lambda: print("Настроить шум"))
-        self.menu.settings_menu.add_command(label="Настройки сохранения", command=lambda: print("Формат сохранения"))
-        self.menu.view_menu.add_command(label="Исходный файл", command=self.show_source_file)
-        self.menu.view_menu.add_command(label="Итоговый файл", command=self.show_result_file)
+        self.menu.file_menu.entryconfig("Открыть...", command=self.open_file)
+        self.menu.file_menu.entryconfig("Выход", command=self.destroy)
+        self.menu.file_menu.entryconfig("Сохранить", command=self.save_file)
+        self.menu.settings_menu.entryconfig("Названия ходов", command=lambda: print("Открыть окно настроек"))
+        self.menu.settings_menu.entryconfig("Настройки шума", command=lambda: print("Настроить шум"))
+        self.menu.settings_menu.entryconfig("Настройки сохранения", command=lambda: print("Формат сохранения"))
+        self.menu.view_menu.entryconfig("Исходный файл", command=self.show_source_file)
+        self.menu.view_menu.entryconfig("Итоговый файл", command=self.show_result_file)
 
     # Обработка файла - основа приложения
     def transform_file(self):
@@ -65,3 +66,6 @@ class Application(Tk):
 
     def show_result_file(self):
         self.interface_control.show_result_file()
+
+    def save_file(self):
+        self.interface_control.save_file()
